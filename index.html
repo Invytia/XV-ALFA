@@ -106,7 +106,7 @@
             border-radius: 24px; overflow: hidden;
         }
 
-        /* ====== IMÁGENES & LIGHTBOX ====== */
+        /* ====== IMÁGENES ====== */
         .hero-photo-wrap, .img-seccion-wrap {
             width: 270px; margin: 0 auto 40px auto;
             border-radius: 150px 150px 0 0; padding: 10px; background: #fff;
@@ -122,17 +122,22 @@
         .img-seccion { border-radius: 6px; cursor: zoom-in; transition: transform 0.4s ease; }
         .img-seccion:hover { transform: scale(1.03); }
 
-        /* GALERÍA DE FOTOS */
-        .galeria-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        /* ====== GALERÍA CARRUSEL ====== */
+        .galeria-carrusel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
             gap: 15px;
-            margin-top: 30px;
+            padding: 10px 5px 25px 5px;
+            scrollbar-width: none; /* Firefox */
         }
+        .galeria-carrusel::-webkit-scrollbar { display: none; /* Safari/Chrome */ }
         .galeria-item {
+            flex: 0 0 75%;
+            scroll-snap-align: center;
             border-radius: 12px;
             overflow: hidden;
-            aspect-ratio: 1;
+            aspect-ratio: 4/5;
             box-shadow: 0 15px 35px rgba(138, 26, 39, 0.15);
             border: 2px solid #fff;
             position: relative;
@@ -280,6 +285,44 @@
             cursor: pointer;
         }
 
+        /* ====== PASES RESERVADOS ====== */
+        .pase-container {
+            display: none;
+            background: var(--bg-glass-heavy);
+            border: 2px dashed var(--oro);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 0 auto 30px auto;
+            max-width: 300px;
+            box-shadow: 0 10px 25px rgba(212,175,55,0.2);
+            text-align: center;
+        }
+        .pase-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--oro-oscuro);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .pase-number {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 45px;
+            color: var(--text-red);
+            font-weight: 600;
+            line-height: 1;
+        }
+        .pase-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
         /* ====== CANVAS GLITTER (BRILLOS) ====== */
         #glitter-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 998; opacity: 0; transition: opacity 1s; }
         #glitter-canvas.visible { opacity: 1; }
@@ -310,7 +353,7 @@
             .invitation-frame { padding: 50px 15px; }
             .bloque-seccion { padding: 45px 15px; margin: 0 -15px; }
             .ubi-info-glass { margin: -50px 10px 0 10px; padding: 25px 15px; }
-            .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+            .galeria-item { flex: 0 0 85%; }
         }
     </style>
 </head>
@@ -518,19 +561,19 @@
                 </div>
             </div>
 
-            <!-- GALERÍA DE FOTOS (NUEVA SECCIÓN) -->
+            <!-- GALERÍA DE FOTOS (CARRUSEL) -->
             <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
                 <div class="section-heading">Galería</div>
-                <div class="galeria-grid">
-                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto1.jpg" alt="Foto Mariana 1" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.1s;"><img src="assets/foto2.jpg" alt="Foto Mariana 2" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.2s;"><img src="assets/foto3.jpg" alt="Foto Mariana 3" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.3s;"><img src="assets/foto4.jpg" alt="Foto Mariana 4" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto5.jpg" alt="Foto Mariana 5" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.1s;"><img src="assets/foto6.jpg" alt="Foto Mariana 6" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.2s;"><img src="assets/foto7.jpg" alt="Foto Mariana 7" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.3s;"><img src="assets/foto8.jpg" alt="Foto Mariana 8" onclick="openLightbox(this.src)"></div>
-                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto9.jpg" alt="Foto Mariana 9" onclick="openLightbox(this.src)"></div>
+                <div class="galeria-carrusel">
+                    <div class="galeria-item"><img src="assets/foto1.jpg" alt="Foto Mariana 1" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto2.jpg" alt="Foto Mariana 2" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto3.jpg" alt="Foto Mariana 3" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto4.jpg" alt="Foto Mariana 4" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto5.jpg" alt="Foto Mariana 5" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto6.jpg" alt="Foto Mariana 6" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto7.jpg" alt="Foto Mariana 7" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto8.jpg" alt="Foto Mariana 8" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item"><img src="assets/foto9.jpg" alt="Foto Mariana 9" onclick="openLightbox(this.src)"></div>
                 </div>
             </div>
 
@@ -578,6 +621,14 @@
             <!-- CONFIRMACIÓN -->
             <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
                 <div class="section-heading">Confirmación</div>
+                
+                <!-- PASES RESERVADOS POR URL (?p=X) -->
+                <div id="pase-container" class="pase-container anim-element anim-zoom">
+                    <div class="pase-title">Pases Reservados</div>
+                    <div class="pase-number" id="pase-text">1</div>
+                    <div class="pase-desc" id="pase-label">Persona</div>
+                </div>
+
                 <p class="phrase">Por favor confirma tu asistencia para esta gran noche.</p>
                 
                 <div class="rsvp-input-wrap">
@@ -658,8 +709,10 @@
             }
         })();
 
-        // --- ABRIR SOBRE ---
+        // --- INICIALIZACIÓN PRINCIPAL (SOBRE Y PASES) ---
         document.addEventListener('DOMContentLoaded', () => {
+            
+            // Lógica del Sobre
             const wrapper = document.getElementById('envelopeWrapperNew');
             if (wrapper) {
                 ['click','touchstart'].forEach(ev => {
@@ -668,6 +721,25 @@
                         openEnvelope();
                     }, { passive: false });
                 });
+            }
+            
+            // Lógica del Sistema de Pases (?p=X)
+            const urlParams = new URLSearchParams(window.location.search);
+            const pases = urlParams.get('p');
+            
+            if (pases && !isNaN(pases) && pases >= 1 && pases <= 6) {
+                const paseText = document.getElementById('pase-text');
+                const paseLabel = document.getElementById('pase-label');
+                const paseContainer = document.getElementById('pase-container');
+                const selectNumber = document.getElementById('guest-number');
+                
+                paseText.innerText = pases;
+                paseLabel.innerText = pases == 1 ? "Persona" : "Personas";
+                paseContainer.style.display = 'block';
+                
+                if(selectNumber) {
+                    selectNumber.value = pases;
+                }
             }
         });
 
