@@ -131,7 +131,6 @@
 
         /* ====== TIPOGRAFÍA ====== */
         .main-title { font-family: 'Pinyon Script', cursive; font-size: 90px; color: var(--text-red); margin-bottom: -10px; line-height: 1; font-weight: 400; text-shadow: 2px 3px 8px rgba(138, 26, 39, 0.1); }
-        .full-name { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 7px; color: var(--text-deep); margin-bottom: 40px; font-weight: 700; text-transform: uppercase; }
         
         .section-tag { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 24px; letter-spacing: 3px; color: var(--oro-oscuro); margin-bottom: 25px; font-weight: 500; }
         .section-heading { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 46px; font-weight: 600; color: var(--text-red); margin-bottom: 30px; line-height: 1.2; text-shadow: 1px 2px 4px rgba(0,0,0,0.05); }
@@ -361,15 +360,29 @@
 
             <div class="divider-ornate anim-element anim-zoom"><div class="divider-ornate-diamond"></div></div>
 
+            <!-- FOTO 1 -->
+            <div class="img-seccion-wrap anim-element anim-fade-left">
+                <img src="assets/foto1.jpg" alt="Foto Mariana 1" class="img-seccion" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- SECCIÓN PADRES Y PADRINOS -->
             <div class="bloque-seccion anim-element anim-fade-up">
                 <div class="info-label">Con la bendición de mis padres</div>
-                <div class="family-names">Hilda y Rene</div>
+                <div class="family-names">Hilda y René</div>
                 
                 <div class="info-label" style="margin-top: 30px;">Y de mis padrinos</div>
                 <div class="family-names" style="font-size: 24px;">Alfa Carolina y Noé Jonathan</div>
+
+                <div class="info-label" style="margin-top: 30px;">Madrina de último juguete</div>
+                <div class="family-names" style="font-size: 24px;">Ángela Camila</div>
             </div>
 
-            <p class="phrase anim-element anim-fade-up" style="margin-top: 45px;">"Tu presencia es muy importante para mí, espero verte en la celebración de mis XV años."</p>
+            <!-- FOTO 2 -->
+            <div class="img-seccion-wrap anim-element anim-fade-right">
+                <img src="assets/foto2.jpg" alt="Foto Mariana 2" class="img-seccion" onclick="openLightbox(this.src)">
+            </div>
+
+            <p class="phrase anim-element anim-fade-up" style="margin-top: 25px;">"Tu presencia es muy importante para mí, espero verte en la celebración de mis XV años."</p>
 
             <!-- SECCIÓN CALENDARIO -->
             <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
@@ -384,7 +397,6 @@
                             <span class="calendar-day-name">Do</span><span class="calendar-day-name">Lu</span><span class="calendar-day-name">Ma</span><span class="calendar-day-name">Mi</span><span class="calendar-day-name">Ju</span><span class="calendar-day-name">Vi</span><span class="calendar-day-name">Sá</span>
                         </div>
                         <div class="calendar-grid">
-                            <!-- Agosto 2026 empieza en sábado, por lo que domingo a viernes son vacíos (6 días) -->
                             <span class="cal-day empty"></span><span class="cal-day empty"></span><span class="cal-day empty"></span><span class="cal-day empty"></span><span class="cal-day empty"></span><span class="cal-day empty"></span>
                             <span class="cal-day">1</span>
                             <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
@@ -407,6 +419,11 @@
                     <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#fff;"><path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.89 3 3 3.9 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V9h14v10zm0-12H5V5h14v2zM7 11h5v5H7z"/></svg>
                     Agregar a mi Calendario
                 </button>
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="img-seccion-wrap anim-element anim-zoom">
+                <img src="assets/foto3.jpg" alt="Foto Mariana 3" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- SECCIÓN UBICACIONES -->
@@ -438,7 +455,17 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN ITINERARIO EDITORIAL (CENTRADO) -->
+            <!-- FOTO 4 -->
+            <div class="img-seccion-wrap anim-element anim-fade-left">
+                <img src="assets/foto4.jpg" alt="Foto Mariana 4" class="img-seccion" onclick="openLightbox(this.src)">
+            </div>
+            
+            <!-- FOTO 5 -->
+            <div class="img-seccion-wrap anim-element anim-fade-right">
+                <img src="assets/foto5.jpg" alt="Foto Mariana 5" class="img-seccion" onclick="openLightbox(this.src)">
+            </div>
+
+            <!-- SECCIÓN ITINERARIO EDITORIAL -->
             <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
                 <div class="section-heading">Itinerario</div>
                 <div class="itin-container">
@@ -480,6 +507,11 @@
                 </div>
             </div>
 
+            <!-- FOTO 6 -->
+            <div class="img-seccion-wrap anim-element anim-zoom">
+                <img src="assets/foto6.jpg" alt="Foto Mariana 6" class="img-seccion" onclick="openLightbox(this.src)">
+            </div>
+
             <!-- VESTIMENTA -->
             <div class="bloque-seccion anim-element anim-fade-up">
                 <div class="section-heading">Código de Vestimenta</div>
@@ -487,6 +519,11 @@
                 <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text-muted); line-height: 1.6;">
                     Sin restricciones de color.<br>¡Viste de tu color favorito!
                 </div>
+            </div>
+
+            <!-- FOTO 7 -->
+            <div class="img-seccion-wrap anim-element anim-fade-left">
+                <img src="assets/foto7.jpg" alt="Foto Mariana 7" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- SPOTIFY PLAYLIST -->
@@ -497,6 +534,11 @@
                     <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1Geoj8BDyJcPQ2OoHDwKJy?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
                 <a href="https://open.spotify.com/playlist/1Geoj8BDyJcPQ2OoHDwKJy?si=c1a96276bdce43f9&pt=ffda5cb832888fd7e0438263b6cb54c1" target="_blank" class="btn-accion" style="margin-top: 10px;">Agregar Canciones</a>
+            </div>
+
+            <!-- FOTO 8 -->
+            <div class="img-seccion-wrap anim-element anim-fade-right">
+                <img src="assets/foto8.jpg" alt="Foto Mariana 8" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- MESA DE REGALOS -->
@@ -528,6 +570,11 @@
                 <div style="font-family:'Montserrat',sans-serif;font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:15px;line-height:1.5;">
                     Nota: Debes tener la app de Google Drive instalada para subir tus archivos de manera sencilla.
                 </div>
+            </div>
+
+            <!-- FOTO 9 -->
+            <div class="img-seccion-wrap anim-element anim-zoom">
+                <img src="assets/foto9.jpg" alt="Foto Mariana 9" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- CONFIRMACIÓN -->
