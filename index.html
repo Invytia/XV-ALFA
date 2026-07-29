@@ -122,6 +122,32 @@
         .img-seccion { border-radius: 6px; cursor: zoom-in; transition: transform 0.4s ease; }
         .img-seccion:hover { transform: scale(1.03); }
 
+        /* GALERÍA DE FOTOS */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .galeria-item {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 15px 35px rgba(138, 26, 39, 0.15);
+            border: 2px solid #fff;
+            position: relative;
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform 0.5s ease;
+        }
+        .galeria-item:hover img {
+            transform: scale(1.08);
+        }
+
         /* LIGHTBOX overlay */
         .lightbox { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255,255,255,0.92); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); }
         .lightbox.active { opacity: 1; pointer-events: all; }
@@ -284,6 +310,7 @@
             .invitation-frame { padding: 50px 15px; }
             .bloque-seccion { padding: 45px 15px; margin: 0 -15px; }
             .ubi-info-glass { margin: -50px 10px 0 10px; padding: 25px 15px; }
+            .galeria-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -360,11 +387,6 @@
 
             <div class="divider-ornate anim-element anim-zoom"><div class="divider-ornate-diamond"></div></div>
 
-            <!-- FOTO 1 -->
-            <div class="img-seccion-wrap anim-element anim-fade-left">
-                <img src="assets/foto1.jpg" alt="Foto Mariana 1" class="img-seccion" onclick="openLightbox(this.src)">
-            </div>
-
             <!-- SECCIÓN PADRES Y PADRINOS -->
             <div class="bloque-seccion anim-element anim-fade-up">
                 <div class="info-label">Con la bendición de mis padres</div>
@@ -375,11 +397,6 @@
 
                 <div class="info-label" style="margin-top: 30px;">Madrina de último juguete</div>
                 <div class="family-names" style="font-size: 24px;">Ángela Camila</div>
-            </div>
-
-            <!-- FOTO 2 -->
-            <div class="img-seccion-wrap anim-element anim-fade-right">
-                <img src="assets/foto2.jpg" alt="Foto Mariana 2" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <p class="phrase anim-element anim-fade-up" style="margin-top: 25px;">"Tu presencia es muy importante para mí, espero verte en la celebración de mis XV años."</p>
@@ -421,11 +438,6 @@
                 </button>
             </div>
 
-            <!-- FOTO 3 -->
-            <div class="img-seccion-wrap anim-element anim-zoom">
-                <img src="assets/foto3.jpg" alt="Foto Mariana 3" class="img-seccion" onclick="openLightbox(this.src)">
-            </div>
-
             <!-- SECCIÓN UBICACIONES -->
             <div class="bloque-seccion bloque-color anim-element anim-fade-up">
                 <div class="section-heading">Ubicaciones</div>
@@ -453,16 +465,6 @@
                         <a href="https://maps.app.goo.gl/iXdffEvD3Y6voEsq9?g_st=iw" target="_blank" class="btn-accion btn-oro" style="margin: 0;">Abrir en Maps</a>
                     </div>
                 </div>
-            </div>
-
-            <!-- FOTO 4 -->
-            <div class="img-seccion-wrap anim-element anim-fade-left">
-                <img src="assets/foto4.jpg" alt="Foto Mariana 4" class="img-seccion" onclick="openLightbox(this.src)">
-            </div>
-            
-            <!-- FOTO 5 -->
-            <div class="img-seccion-wrap anim-element anim-fade-right">
-                <img src="assets/foto5.jpg" alt="Foto Mariana 5" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- SECCIÓN ITINERARIO EDITORIAL -->
@@ -507,11 +509,6 @@
                 </div>
             </div>
 
-            <!-- FOTO 6 -->
-            <div class="img-seccion-wrap anim-element anim-zoom">
-                <img src="assets/foto6.jpg" alt="Foto Mariana 6" class="img-seccion" onclick="openLightbox(this.src)">
-            </div>
-
             <!-- VESTIMENTA -->
             <div class="bloque-seccion anim-element anim-fade-up">
                 <div class="section-heading">Código de Vestimenta</div>
@@ -521,9 +518,20 @@
                 </div>
             </div>
 
-            <!-- FOTO 7 -->
-            <div class="img-seccion-wrap anim-element anim-fade-left">
-                <img src="assets/foto7.jpg" alt="Foto Mariana 7" class="img-seccion" onclick="openLightbox(this.src)">
+            <!-- GALERÍA DE FOTOS (NUEVA SECCIÓN) -->
+            <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
+                <div class="section-heading">Galería</div>
+                <div class="galeria-grid">
+                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto1.jpg" alt="Foto Mariana 1" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.1s;"><img src="assets/foto2.jpg" alt="Foto Mariana 2" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.2s;"><img src="assets/foto3.jpg" alt="Foto Mariana 3" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.3s;"><img src="assets/foto4.jpg" alt="Foto Mariana 4" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto5.jpg" alt="Foto Mariana 5" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.1s;"><img src="assets/foto6.jpg" alt="Foto Mariana 6" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.2s;"><img src="assets/foto7.jpg" alt="Foto Mariana 7" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom" style="transition-delay: 0.3s;"><img src="assets/foto8.jpg" alt="Foto Mariana 8" onclick="openLightbox(this.src)"></div>
+                    <div class="galeria-item anim-element anim-zoom"><img src="assets/foto9.jpg" alt="Foto Mariana 9" onclick="openLightbox(this.src)"></div>
+                </div>
             </div>
 
             <!-- SPOTIFY PLAYLIST -->
@@ -534,11 +542,6 @@
                     <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1Geoj8BDyJcPQ2OoHDwKJy?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
                 <a href="https://open.spotify.com/playlist/1Geoj8BDyJcPQ2OoHDwKJy?si=c1a96276bdce43f9&pt=ffda5cb832888fd7e0438263b6cb54c1" target="_blank" class="btn-accion" style="margin-top: 10px;">Agregar Canciones</a>
-            </div>
-
-            <!-- FOTO 8 -->
-            <div class="img-seccion-wrap anim-element anim-fade-right">
-                <img src="assets/foto8.jpg" alt="Foto Mariana 8" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- MESA DE REGALOS -->
@@ -570,11 +573,6 @@
                 <div style="font-family:'Montserrat',sans-serif;font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:15px;line-height:1.5;">
                     Nota: Debes tener la app de Google Drive instalada para subir tus archivos de manera sencilla.
                 </div>
-            </div>
-
-            <!-- FOTO 9 -->
-            <div class="img-seccion-wrap anim-element anim-zoom">
-                <img src="assets/foto9.jpg" alt="Foto Mariana 9" class="img-seccion" onclick="openLightbox(this.src)">
             </div>
 
             <!-- CONFIRMACIÓN -->
