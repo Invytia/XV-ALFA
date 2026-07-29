@@ -285,41 +285,51 @@
             cursor: pointer;
         }
 
-        /* ====== PASES RESERVADOS ====== */
+        /* ====== PASES RESERVADOS VIP ====== */
         .pase-container {
             display: none;
-            background: var(--bg-glass-heavy);
-            border: 2px dashed var(--oro);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 0 auto 30px auto;
-            max-width: 300px;
-            box-shadow: 0 10px 25px rgba(212,175,55,0.2);
+            background: linear-gradient(135deg, var(--bg-glass-heavy) 0%, #fff 100%);
+            border: 2px solid var(--oro);
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin: 0 auto 35px auto;
+            max-width: 320px;
+            box-shadow: 0 15px 35px rgba(212,175,55,0.25), inset 0 0 15px rgba(212,175,55,0.1);
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
+        .pase-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(to right, var(--oro), var(--oro-oscuro), var(--oro));
+        }
+        .pase-icon { width: 35px; fill: var(--oro); margin-bottom: 10px; }
         .pase-title {
             font-family: 'Cinzel', serif;
-            font-size: 14px;
-            letter-spacing: 3px;
+            font-size: 15px;
+            letter-spacing: 4px;
             color: var(--oro-oscuro);
             text-transform: uppercase;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
         .pase-number {
             font-family: 'Bodoni Moda', serif;
-            font-size: 45px;
+            font-size: 55px;
             color: var(--text-red);
             font-weight: 600;
             line-height: 1;
+            text-shadow: 2px 2px 4px rgba(138,26,39,0.1);
         }
         .pase-desc {
             font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
-            color: var(--text-muted);
+            font-size: 13px;
+            color: var(--text-deep);
             margin-top: 5px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             font-weight: 600;
         }
 
@@ -622,8 +632,10 @@
             <div class="bloque-seccion bloque-claro anim-element anim-fade-up">
                 <div class="section-heading">Confirmación</div>
                 
-                <!-- PASES RESERVADOS POR URL (?p=X) -->
+                <!-- PASES RESERVADOS VIP POR URL (?p=X) -->
                 <div id="pase-container" class="pase-container anim-element anim-zoom">
+                    <!-- Icono de Ticket -->
+                    <svg class="pase-icon" viewBox="0 0 24 24"><path d="M22 10V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-2-1.46c-1.19.69-2 1.99-2 3.46s.81 2.77 2 3.46V18H4v-2.46c1.19-.69 2-1.99 2-3.46s-.81-2.77-2-3.46V6h16v2.54zM11 15h2V9h-2v6z"/></svg>
                     <div class="pase-title">Pases Reservados</div>
                     <div class="pase-number" id="pase-text">1</div>
                     <div class="pase-desc" id="pase-label">Persona</div>
@@ -638,6 +650,7 @@
 
                 <div class="rsvp-input-wrap">
                     <label class="rsvp-input-label">Número de personas a confirmar</label>
+                    <!-- El select se llenará dinámicamente con JavaScript dependiendo del pase -->
                     <select id="guest-number" class="rsvp-input">
                         <option value="1">1 Persona</option>
                         <option value="2">2 Personas</option>
@@ -645,10 +658,6 @@
                         <option value="4">4 Personas</option>
                         <option value="5">5 Personas</option>
                         <option value="6">6 Personas</option>
-                        <option value="7">7 Personas</option>
-                        <option value="8">8 Personas</option>
-                        <option value="9">9 Personas</option>
-                        <option value="10">10 Personas</option>
                     </select>
                 </div>
                 
@@ -723,23 +732,42 @@
                 });
             }
             
-            // Lógica del Sistema de Pases (?p=X)
+            // Lógica del Sistema de Pases VIP y limitación del select
             const urlParams = new URLSearchParams(window.location.search);
-            const pases = urlParams.get('p');
+            const pasesStr = urlParams.get('p');
+            let pases = parseInt(pasesStr);
             
-            if (pases && !isNaN(pases) && pases >= 1 && pases <= 6) {
+            const selectNumber = document.getElementById('guest-number');
+            
+            // Función para actualizar las opciones del select hasta un máximo permitido
+            function updateSelectOptions(max) {
+                if(!selectNumber) return;
+                selectNumber.innerHTML = '';
+                for(let i = 1; i <= max; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = i;
+                    opt.text = i === 1 ? '1 Persona' : i + ' Personas';
+                    selectNumber.appendChild(opt);
+                }
+            }
+
+            // Validar si hay un número válido en la URL
+            if (pasesStr && !isNaN(pases) && pases >= 1 && pases <= 6) {
                 const paseText = document.getElementById('pase-text');
                 const paseLabel = document.getElementById('pase-label');
                 const paseContainer = document.getElementById('pase-container');
-                const selectNumber = document.getElementById('guest-number');
                 
+                // Mostrar UI del pase
                 paseText.innerText = pases;
-                paseLabel.innerText = pases == 1 ? "Persona" : "Personas";
+                paseLabel.innerText = pases === 1 ? "Persona" : "Personas";
                 paseContainer.style.display = 'block';
                 
-                if(selectNumber) {
-                    selectNumber.value = pases;
-                }
+                // Limitar el desplegable al número del pase y seleccionarlo por defecto
+                updateSelectOptions(pases);
+                selectNumber.value = pases;
+            } else {
+                // Si no hay parámetro o es inválido, el límite general del diseño será 6
+                updateSelectOptions(6);
             }
         });
 
